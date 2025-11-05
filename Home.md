@@ -1,1 +1,4 @@
-- Link to the DB Entity-Relationship Diagram [link](https://app.eraser.io/workspace/KiwSBuHQFKW3zvTylDfh?origin=share)
+Hello
+
+This is the home of the POS
+put description there
