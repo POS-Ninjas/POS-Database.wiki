@@ -71,14 +71,6 @@ A role can be an admin, worker, (any preferable roles can be created ).
 | `created_at`           | `datetime`            | No   |         | current_timestamp     |                |
 | `updated_at`           | `datetime`            | No   |         | 0000-00-00 00:00:00   | via trigger    |
 
-Users Table with Fields below
-- user_id
-- username 
-- first name
-- last name
-- role_id - FK
-- email
-
 ### Table `Category` 
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
