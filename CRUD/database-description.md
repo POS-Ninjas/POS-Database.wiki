@@ -25,29 +25,24 @@ This contains the docs on the roles, relationships, descriptions to bring clarit
 
 | Table Name                                     | Description                                                                           |
 |------------------------------------------------|---------------------------------------------------------------------------------------|
-| `User`                                         | List of user                                                                          |
-| `Roles`                                        | List of user                                                                          |
-| `Customers `                                   | List of user                                                                          |
-| `Products `                                    | List of user                                                                          |
-| `Category`                                     | List of user                                                                          |
-| `Sales`                                        | List of user                                                                          |
-| `Sales Items`                                  | List of user                                                                          |
-| `Supplier`                                     | List of user                                                                          |
-| `Purchases`                                    | List of user                                                                          |
-| `Purchase Items`                               | List of user                                                                          |
-| `Reports`                                      | List of user                                                                          |
-| `Audits`                                       | List of user                                                                          |
-| `Payments`                                     | List of user                                                                          |
+| `User`                                         | To be Added                                                                           |
+| `Roles`                                        | To be Added                                                                           |
+| `Customers `                                   | To be Added                                                                           |
+| `Products `                                    | To be Added                                                                           |
+| `Category`                                     | To be Added                                                                           |
+| `Sales`                                        | To be Added                                                                           |
+| `Sales Items`                                  | To be Added                                                                           |
+| `Supplier`                                     | To be Added                                                                           |
+| `Purchases`                                    | To be Added                                                                           |
+| `Purchase Items`                               | To be Added                                                                           |
+| `Reports`                                      | To be Added                                                                           |
+| `Audits`                                       | To be Added                                                                           |
+| `Payments`                                     | To be Added                                                                           |
 
 ## Table Details
 
 ### Table `Roles`
 A role can be an admin, worker, (any preferable roles can be created ). 
-
-- role_id
-- role_name
-- role_description
-- are the timestamps necessary for this table ?
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
@@ -85,11 +80,6 @@ Users Table with Fields below
 - email
 
 ### Table `Category` 
-category of products sold
-- category_id
-- category
-- category code
-- Description
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
@@ -101,12 +91,6 @@ category of products sold
 | `updated_at`           | `datetime`            | No   |         | 0000-00-00 00:00:00   | via trigger    |
 
 ### Table `Supplier`
-* supplier_id PK
-* Company Name
-* Name 
-* Email
-* Phone No.
-* TIN 
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
@@ -121,27 +105,6 @@ category of products sold
 | `updated_at`           | `datetime`            | No   |         | 0000-00-00 00:00:00   | via trigger    |
 
 ### Table `Products`
-product/service offered by the business
-
-- product_id
-- product_name
-- product_code
-- barcode
-- category_id
-- supplier_id
-- image_url 
-- description
-- unit purchase price
-- unit selling price
-- current stock
-- reorder level
-- product type
-- tax rate
-- is_taxable
-- is_active
-- created_at
-- updated_at
-- deleted_at
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
@@ -166,24 +129,6 @@ product/service offered by the business
 
 
 ### Table `Sales`
-- sale_id
-- date
-- customer_id - FK
-- product_id - FK
-- quantity
-- total
-- Paid ?
-- Status ?
-- unit_price
-- discount
-- subtotal
-- tax_amount
-- change_given
-- payment method
-- discount_amount
-- invoice_number
-- created_at
-- updated_at
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
@@ -207,14 +152,6 @@ product/service offered by the business
 | `updated_at`           | `datetime`            |      |         | 0000-00-00 00:00:00   | via trigger    |
 
 ### Table `Sales_Items`
-* sale_item_id
-* sale_id (FK)
-* product_id (FK)
-* quantity
-* unit_price
-* discount
-* subtotal
-* tax_amount
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
@@ -232,23 +169,6 @@ product/service offered by the business
 | `updated_at`           | `datetime`            |      |         | 0000-00-00 00:00:00   | via trigger    |
 
 ### Table `Purchases`
-* purchase_id PK
-* purchase_date
-* supplier_id - FK
-* supplier_invoice_number
-* created_by
-* subtotal
-* tax_amount
-* grand_total
-* amount_paid
-* balance
-* payment_status
-* purchase_status
-* expected_delivery_date
-* received_date
-* notes
-* created_at
-* updated_at
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
@@ -272,14 +192,6 @@ product/service offered by the business
 
 
 ### Table `Purchase_Items`
-* purchase_item_id PK
-* purchase_id (FK)
-* product_id (FK)
-* quantity
-* unit_cost
-* subtotal
-* created_at
-* updated_at
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
@@ -294,10 +206,6 @@ product/service offered by the business
 
 
 ### Table `Audit`
-- audit_id
-- user_id
-- action
-- created_at
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
@@ -307,17 +215,6 @@ product/service offered by the business
 | `created_at`           | `datetime`            |      |         | current_timestamp     |                |
 
 ### Table `Reports`
-* report_id
-* report_type
-* report_title
-* generated_by
-* start_date
-* end_date
-* filters
-* file_path
-* file_format
-* status
-* created_at
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
@@ -334,14 +231,6 @@ product/service offered by the business
 | `created_at`           | `datetime`            |      |         | current_timestamp     |                |
 
 ### Table `Payments`
-* payment_id
-* transaction_type
-* reference_type
-* reference_id (sale_id or purchase_id)
-* amount
-* payment_method (cash, momo, card, bank_transfer)
-* payment_date
-* ref number
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
@@ -351,5 +240,3 @@ product/service offered by the business
 | `last name`            | `bigint(20) unsigned` |      | Primary | Null                  | auto_increment |
 | `role_id`              | `bigint(20) unsigned` |      | Primary | Null                  | auto_increment |
 | `email`                | `bigint(20) unsigned` |      | Primary | Null                  | auto_increment |
-
-
