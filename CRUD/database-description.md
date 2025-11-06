@@ -1,6 +1,6 @@
 ## POS Database Description
 
-This contains the docs on the roles, relationships, descriptions to bring clarity
+This contains the docs on the roles, relationships, descriptions to bring clarity. Note that this is a Sqlite Database, So the types used are different from MySql, Postgresql 
 
 - Link to the DB Entity-Relationship Diagram [link](https://app.eraser.io/workspace/KiwSBuHQFKW3zvTylDfh?origin=share)
 
