@@ -48,7 +48,7 @@ A role can be an admin, worker, (any preferable roles can be created ).
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
 | `role_id`              | `integer`             | No   | Primary |                       | auto_increment |
 | `role_name`            | `text`                | No   | unique  |                       |                |
-| `role_decription`      | `text`                | Yes  |         | Null                  |                |
+| `role_description`     | `text`                | Yes  |         | Null                  |                |
 | `permissions`          | `text(json)`          | Yes  |         | Null                  |                |
 | `created_at`           | `datetime`            | No   |         | current_timestamp     |                |
 | `updated_at`           | `datetime`            | No   |         | 0000-00-00 00:00:00   | via trigger    |
@@ -64,27 +64,28 @@ A role can be an admin, worker, (any preferable roles can be created ).
 | `first name`           | `text`                | No   |         |                       |                |
 | `last name`            | `text`                | No   |         |                       |                |
 | `email  `              | `text`                |      | Unique  |                       |                |
-| `role_id`              | `integer`             | No   | Foreign |                       |                |
+| `role_name`            | `integer`             | No   | Foreign |                       |                |
 | `is_active`            | `boolean`             |      |         | true                  |                |
-| `last_login`           | `datetime`            | No   |         | 0000-00-00 00:00:00   |                |
+| `last_login`           | `datetime`            |      |         | 0000-00-00 00:00:00   |                |
 | `is_active`            | `bool`                |      |         |                       |                |
 | `created_at`           | `datetime`            | No   |         | current_timestamp     |                |
 | `updated_at`           | `datetime`            | No   |         | 0000-00-00 00:00:00   | via trigger    |
 
-### Table `Customer` 
+### Table `Clients` 
 A customer is the POS customer, it can be a walk-in customer, or a business. 
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
-| `customer_id`          | `integer`             | No   | Primary |                       | auto_increment |
+| `client_id`            | `integer`             | No   | Primary |                       | auto_increment |
 | `first name`           | `text`                | No   |         |                       |                |
 | `last name`            | `text`                | No   |         |                       |                |
-| `business name`        | `text`                | No   |         |                       |                |
-| `phone number`         | `text`                | No   |         |                       |                |
-| `email  `              | `text`                |      | Unique  |                       |                |
+| `phone number`         | `text`                |      |         |                       |                |
+| `email`                | `text`                | No   | Unique  |                       |                |
 | `tin`                  | `text`                | No   |         |                       |                |
-| `address`              | `text`                |      |         |                       |                |
-| `customer_type`        | `text`                | No   |         | individual            |                |
+| `client_type`          | `text`                | No   |         | individual            |                |
+| `business name`        | `text`                | No   |         |                       |                |
+| `business address`     | `text`                | No   |         |                       |                |
+| `business type`        | `text`                | No   |         | customer              |                |
 | `is_active`            | `boolean`             |      |         | true                  |                |
 | `created_at`           | `datetime`            | No   |         | current_timestamp     |                |
 | `updated_at`           | `datetime`            | No   |         | 0000-00-00 00:00:00   | via trigger    |
