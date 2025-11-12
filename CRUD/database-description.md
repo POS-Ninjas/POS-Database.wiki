@@ -71,6 +71,25 @@ A role can be an admin, worker, (any preferable roles can be created ).
 | `created_at`           | `datetime`            | No   |         | current_timestamp     |                |
 | `updated_at`           | `datetime`            | No   |         | 0000-00-00 00:00:00   | via trigger    |
 
+### Table `Customer` 
+A customer is the POS customer, it can be a walk-in customer, or a business. 
+
+| Field                  | Type                  | Null | Key     | Default               | Extra          |
+|------------------------|-----------------------|------|---------|-----------------------|----------------|
+| `customer_id`          | `integer`             | No   | Primary |                       | auto_increment |
+| `first name`           | `text`                | No   |         |                       |                |
+| `last name`            | `text`                | No   |         |                       |                |
+| `business name`        | `text`                | No   |         |                       |                |
+| `phone number`         | `text`                | No   |         |                       |                |
+| `email  `              | `text`                |      | Unique  |                       |                |
+| `tin`                  | `text`                | No   |         |                       |                |
+| `address`              | `text`                |      |         |                       |                |
+| `customer_type`        | `text`                | No   |         | individual            |                |
+| `is_active`            | `boolean`             |      |         | true                  |                |
+| `created_at`           | `datetime`            | No   |         | current_timestamp     |                |
+| `updated_at`           | `datetime`            | No   |         | 0000-00-00 00:00:00   | via trigger    |
+| `deleted_at`           | `datetime`            | No   |         | 0000-00-00 00:00:00   | via trigger    |
+
 ### Table `Category` 
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
