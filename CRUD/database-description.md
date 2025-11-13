@@ -134,6 +134,7 @@ A customer is the POS customer, it can be a walk-in customer, or a business.
 | `product_type`         | `text`                |      |         | goods                 |                |
 | `tax_rate`             | `numeric`             |      |         | 15.00                 |                |
 | `is_taxable`           | `boolean`             |      |         | true                  |                |
+| `is_tax_inclusive`     | `boolean`             |      |         | true                  |                |
 | `is_active`            | `boolean`             |      |         | true                  |                |
 | `created_at`           | `datetime`            | No   |         | current_timestamp     |                |
 | `updated_at`           | `datetime`            | No   |         | 0000-00-00 00:00:00   | via trigger    |
@@ -155,7 +156,6 @@ A customer is the POS customer, it can be a walk-in customer, or a business.
 | `grand_total`          | `numeric`             | No   |         |                       |                |
 | `amount_paid`          | `numeric`             |      |         |                       |                |
 | `change_given`         | `numeric`             |      |         | 0.00                  |                |
-| `payment_status`       | `text`                |      |         | pending               |                |
 | `sales_status`         | `text`                |      |         | on_hold               |                |
 | `payment_method`       | `text`                |      |         | cash                  |                |
 | `momo_reference`       | `text`                |      |         |                       |                |
@@ -175,6 +175,7 @@ A customer is the POS customer, it can be a walk-in customer, or a business.
 | `discount_amount`      | `numeric`             |      |         | 0.00                  |                |
 | `tax_rate`             | `numeric`             |      |         | 15.00                 |                |
 | `tax_amount`           | `numeric`             | No   |         | 0.00                  |                |
+| `total_levies`         | `numeric`             | No   |         |`unit-price` - 0.005   |                |
 | `subtotal`             | `numeric`             | No   |         |                       |                |
 | `line_total`           | `numeric`             |      |         |                       |                |
 | `created_at`           | `datetime`            |      |         | current_timestamp     |                |
