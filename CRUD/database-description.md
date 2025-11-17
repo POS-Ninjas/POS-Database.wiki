@@ -63,7 +63,7 @@ A role can be an admin, worker, (any preferable roles can be created ).
 | `password_hash`        | `text`                | No   | Unique  |                       |                |
 | `first name`           | `text`                | No   |         |                       |                |
 | `last name`            | `text`                | No   |         |                       |                |
-| `email  `              | `text`                |      | Unique  |                       |                |
+| `email`                | `text`                |      | Unique  |                       |                |
 | `role_name`            | `integer`             | No   | Foreign |                       |                |
 | `is_active`            | `boolean`             |      |         | true                  |                |
 | `last_login`           | `datetime`            |      |         | 0000-00-00 00:00:00   |                |
@@ -112,6 +112,7 @@ A customer is the POS customer, it can be a walk-in customer, or a business.
 | `email`                | `text`                |      |         |                       |                |
 | `phone_number`         | `text`                | No   |         |                       |                |
 | `tax_identification_no`| `text`                |      |         |                       |                |
+| `address`              | `text`                |      |         |                       |                |
 | `is_active`            | `boolean`             |      |         |                       |                |
 | `created_at`           | `datetime`            | No   |         | current_timestamp     |                |
 | `updated_at`           | `datetime`            | No   |         | 0000-00-00 00:00:00   | via trigger    |
@@ -124,6 +125,7 @@ A customer is the POS customer, it can be a walk-in customer, or a business.
 | `product_name`         | `text`                | No   |         |                       |                |
 | `product_code`         | `text`                |      |         |                       |                |
 | `barcode`              | `text`                |      | Unique  |                       |                |
+| `category_id`          | `integer`             |      |         |                       |                |
 | `supplier_id`          | `integer`             |      |         |                       |                |
 | `image_url`            | `integer`             |      |         |                       |                |
 | `description`          | `text`                |      |         |                       |                |
@@ -145,10 +147,10 @@ A customer is the POS customer, it can be a walk-in customer, or a business.
 
 | Field                  | Type                  | Null | Key     | Default               | Extra          |
 |------------------------|-----------------------|------|---------|-----------------------|----------------|
-| `sales_id`             | `integer`             |      | Primary |                       | auto_increment |
+| `sale_id`              | `integer`             |      | Primary |                       | auto_increment |
 | `invoice_number`       | `text`                | No   | Unique  |                       |                |
 | `sales_date`           | `datetime`            |      |         | current_timestamp     |                |
-| `customer_id`          | `integer`             |      |         |                       |                |
+| `client_id`            | `integer`             |      |         |                       |                |
 | `biller_id`            | `integer`             |      |         |                       |                |
 | `subtotal`             | `numeric`             |      |         |                       |                |
 | `discount_amount`      | `numeric`             |      |         | 0.00                  |                |
@@ -156,7 +158,7 @@ A customer is the POS customer, it can be a walk-in customer, or a business.
 | `grand_total`          | `numeric`             | No   |         |                       |                |
 | `amount_paid`          | `numeric`             |      |         |                       |                |
 | `change_given`         | `numeric`             |      |         | 0.00                  |                |
-| `sales_status`         | `text`                |      |         | on_hold               |                |
+| `sale_status`          | `text`                |      |         | on_hold               |                |
 | `payment_method`       | `text`                |      |         | cash                  |                |
 | `momo_reference`       | `text`                |      |         |                       |                |
 | `notes`                | `text`                |      |         |                       |                |
@@ -188,7 +190,7 @@ A customer is the POS customer, it can be a walk-in customer, or a business.
 | `purchase_id`          | `integer`             |      | Primary |                       | auto_increment |
 | `purchase_date`        | `datetime`            |      |         | current_timestamp     |                |
 | `supplier_id`          | `integer`             | No   |         |                       |                |
-| `supplier_invoice_no`  | `text`                |      |         |                       |                |
+| `purchase_invoice`     | `text`                |      |         |                       |                |
 | `created_by`           | `integer`             | No   |         |                       |                |
 | `subtotal`             | `numeric`             |      |         | 0.00                  |                |
 | `tax_amount`           | `real`                |      |         | 0.00                  |                |
@@ -215,7 +217,24 @@ A customer is the POS customer, it can be a walk-in customer, or a business.
 | `unit_cost`            | `numeric`             | No   |         |                       |                |
 | `subtotal`             | `numeric`             | No   |         |                       |                |
 | `created_at`           | `datetime`            |      |         | current_timestamp     |                |
-| `updated_at`           | `datetime`            |      |         | 0000-00-00 00:00:00   | via trigger    |
+
+
+### Table `Payments`
+
+| Field                  | Type                  | Null | Key     | Default               | Extra          |
+|------------------------|-----------------------|------|---------|-----------------------|----------------|
+| `payment_id`           | `integer`             |      | Primary |                       | auto_increment |
+| `payment_date`         | `datetime`            |      |         | Null                  |                |
+| `transaction type`     | `text`                |      |         | current_timestamp     |                |
+| `reference_id`         | `integer`             |      |         |                       |                |
+| `amount`               | `float`               |      |         |                       |                |
+| `payment_method`       | `text`                |      |         |                       |                |
+| `payment_reference`    | `text`                |      |         |                       |                |
+| `momo_provider`        | `text`                |      |         |                       |                |
+| `momo_number`          | `text`                |      |         |                       |                |
+| `notes`                | `text`                |      |         |                       |                |
+| `processed_by`         | `text`                |      |         |                       |                |
+| `created_at`           | `datetime`            |      |         |                       |                |
 
 
 ### Table `Audit`
@@ -225,6 +244,8 @@ A customer is the POS customer, it can be a walk-in customer, or a business.
 | `audit_id`             | `integer`             |      | Primary |                       | auto_increment |
 | `user_id`              | `integer`             |      |         |                       |                |
 | `action`               | `text`                | No   |         |                       |                |
+| `description`          | `text`                | No   |         |                       |                |
+| `table_name`           | `text`                | No   |         |                       |                |
 | `created_at`           | `datetime`            |      |         | current_timestamp     |                |
 
 ### Table `Reports`
@@ -242,14 +263,3 @@ A customer is the POS customer, it can be a walk-in customer, or a business.
 | `file_format`          | `text`                | No   |         | pdf                   |                |
 | `status`               | `date`                | No   |         | pending               |                |
 | `created_at`           | `datetime`            |      |         | current_timestamp     |                |
-
-### Table `Payments`
-
-| Field                  | Type                  | Null | Key     | Default               | Extra          |
-|------------------------|-----------------------|------|---------|-----------------------|----------------|
-| `user_id`              | `bigint(20) unsigned` |      | Primary | Null                  | auto_increment |
-| `username`             | `bigint(20) unsigned` |      | Primary | Null                  | auto_increment |
-| `first name`           | `bigint(20) unsigned` |      | Primary | Null                  | auto_increment |
-| `last name`            | `bigint(20) unsigned` |      | Primary | Null                  | auto_increment |
-| `role_id`              | `bigint(20) unsigned` |      | Primary | Null                  | auto_increment |
-| `email`                | `bigint(20) unsigned` |      | Primary | Null                  | auto_increment |
